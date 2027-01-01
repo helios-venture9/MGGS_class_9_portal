@@ -1,183 +1,300 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MGGS Gadra Road - Class 9 Portal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGGS (Eng. Med.), Gadra Road - Class 9 Portal</title>
   <style>
-    :root {
-      --primary: #1a56db;
-      --primary-dark: #1e429f;
-      --success: #0e9f6e;
-      --danger: #e02424;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-
-    /* Login Overlay */
-    #loginScreen {
-      position: fixed; inset: 0; background: var(--primary);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
-    }
-    .login-box {
-      background: var(--card); padding: 24px; border-radius: 12px; width: 100%; max-width: 360px;
-      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-    .login-box h2 { margin: 0 0 6px; color: var(--primary-dark); font-size: 20px; }
-    .login-box p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f3f6fb; color: #1f2937; padding-bottom: 40px; }
 
     /* Header */
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    .header {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    header h1 { margin: 0; font-size: 17px; }
-    header small { display: block; opacity: 0.9; font-size: 12px; margin-top: 2px; }
-    .logout-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    .header h1 { margin: 0; font-size: 18px; }
+    .header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+    .btn-logout {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
     }
 
-    .container { max-width: 800px; margin: 16px auto; padding: 0 12px; }
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 6px;
+      border: none;
+      background: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+      background: #eff6ff;
+    }
 
-    /* Status & Summary */
+    .container { max-width: 720px; margin: 14px auto; padding: 0 12px; }
+
+    /* Status Bar */
     .status-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--card); padding: 10px 14px; border-radius: 10px;
-      margin-bottom: 14px; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      background: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-size: 14px;
     }
-    .badge { padding: 3px 8px; border-radius: 20px; font-weight: 600; font-size: 11px; }
-    .badge-ok { background: #def7ec; color: #03543f; }
-    .badge-wait { background: #fef3c7; color: #92400e; }
+    .badge-sync {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-    /* Cards & Form */
+    /* Cards & Forms */
     .card {
-      background: var(--card); border-radius: 12px; padding: 16px;
-      margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
     }
-    .card h3 { margin: 0 0 12px; font-size: 16px; color: var(--primary-dark); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-
-    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }
-    input, textarea {
-      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px;
-      font-size: 14px; margin-bottom: 10px; background: #fff;
+    .card h2 { margin: 0 0 12px; font-size: 17px; color: #1e3a8a; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #374151; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    button {
-      border: none; border-radius: 8px; padding: 10px 14px; font-size: 14px;
-      font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+    input:focus, select:focus { border-color: #1d4ed8; }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    button:active { opacity: 0.85; }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-secondary { background: #e5e7eb; color: #1f2937; width: 100%; margin-top: 8px; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
-    .btn-edit { background: #e0f2fe; color: #0369a1; }
-    .btn-del { background: #fee2e2; color: #b91c1c; }
-    .btn-wa { background: #dcfce7; color: #166534; }
+    .btn-primary { background: #1d4ed8; color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-sm { width: auto; padding: 6px 10px; margin: 0; font-size: 12px; border-radius: 7px; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-wa { background: #22c55e; color: #fff; }
 
-    /* Student List */
+    /* Student List Items */
     .student-item {
-      border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px;
-      margin-bottom: 10px; background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
     }
-    .student-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
-    .student-name { font-weight: 700; font-size: 15px; color: var(--text); }
-    .roll-tag {
-      background: var(--primary); color: #fff; font-size: 11px;
-      padding: 2px 7px; border-radius: 4px; font-weight: 600;
-    }
-    .student-meta { font-size: 13px; color: #4b5563; margin: 6px 0; line-height: 1.45; }
+    .student-item h3 { margin: 0 0 4px; font-size: 15px; color: #111827; }
+    .student-meta { font-size: 12px; color: #4b5563; line-height: 1.5; }
     .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 14px; }
+
+    /* Attendance Table */
+    .att-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .att-row:last-child { border-bottom: none; }
+    .att-toggle { display: flex; gap: 6px; }
+    .att-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .att-btn.present.active { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .att-btn.absent.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    /* Marks Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Hidden Sections */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Login Overlay */
+    #loginBox {
+      position: fixed;
+      inset: 0;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .login-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .login-card h2 { color: #1e3a8a; margin: 0 0 6px; }
+
+    /* Print Styling for Result Card */
+    @media print {
+      .header, .tabs, .status-bar, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #000; }
+    }
   </style>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
 <body>
 
-  <!-- टीचर लॉगिन स्क्रीन -->
-  <div id="loginScreen">
-    <div class="login-box">
+  <!-- Login Screen -->
+  <div id="loginBox">
+    <div class="login-card">
       <h2>MGGS Gadra Road</h2>
-      <p>Class 9 विद्यार्थी पोर्टल (Teacher Login)</p>
-      <input type="password" id="loginPass" placeholder="पासवर्ड डालें (डिफ़ॉल्ट: 1234)">
-      <button class="btn-primary" onclick="checkLogin()">लॉगिन करें</button>
+      <p style="font-size:13px; color:#6b7280; margin-bottom:16px;">Class 9 Teacher Login</p>
+      <input type="password" id="loginPass" placeholder="पासवर्ड डालें (डिफ़ॉल्ट: 1234)" />
+      <button class="btn btn-primary" onclick="doLogin()">लॉगिन करें</button>
+      <p id="loginErr" style="color:#dc2626; font-size:12px; margin-top:8px;"></p>
     </div>
   </div>
 
-  <!-- मुख्य हेडर -->
-  <header>
+  <!-- Main Header -->
+  <div class="header">
     <div>
       <h1>MGGS (Eng. Med.), Gadra Road</h1>
-      <small>Class 9 Student Progress & Parent Alert Portal</small>
+      <p>Class 9 Student Progress & Parent Alert Portal</p>
     </div>
-    <button class="logout-btn" onclick="logout()">लॉगआउट</button>
-  </header>
+    <button class="btn-logout" onclick="logout()">लॉगआउट</button>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="showTab('students', this)">👨‍🎓 स्टूडेंट्स पोर्टल</button>
+    <button class="tab-btn" onclick="showTab('attendance', this)">📅 अटेंडेंस</button>
+    <button class="tab-btn" onclick="showTab('results', this)">📊 परीक्षा परिणाम</button>
+  </div>
 
   <div class="container">
-    <!-- स्टेटस बार -->
-    <div class="status-bar">
-      <span>कुल विद्यार्थी: <strong id="totalCount">0</strong></span>
-      <span id="dbStatus" class="badge badge-wait">कनेक्ट हो रहा है...</span>
+    <!-- Status Bar -->
+    <div class="status-bar no-print">
+      <div>कुल विद्यार्थी: <strong id="totalCount">0</strong></div>
+      <div class="badge-sync" id="syncBadge">ऑनलाइन सिंक चालू</div>
     </div>
 
-    <!-- विद्यार्थी जोड़ने / एडिट करने का फ़ॉर्म -->
-    <div class="card">
-      <h3 id="formTitle">नया विद्यार्थी जोड़ें</h3>
-      <form id="studentForm">
-        <input type="hidden" id="editId">
-        <div class="grid">
-          <div>
-            <label>रोल नंबर *</label>
-            <input type="text" id="rollNo" placeholder="उदा: 101" required>
-          </div>
-          <div>
-            <label>विद्यार्थी का नाम *</label>
-            <input type="text" id="studentName" placeholder="पूरा नाम" required>
-          </div>
-          <div>
-            <label>पिता का नाम</label>
-            <input type="text" id="fatherName" placeholder="पिता का नाम">
-          </div>
-          <div>
-            <label>अभिभावक मोबाइल नंबर *</label>
-            <input type="tel" id="parentMobile" placeholder="10 अंकों का नंबर" pattern="[0-9]{10}" required>
-          </div>
-          <div>
-            <label>कुल अंक / प्रतिशत (%)</label>
-            <input type="text" id="marks" placeholder="उदा: 78% या 468/600">
-          </div>
-          <div>
-            <label>कमज़ोर विषय (यदि कोई हो)</label>
-            <input type="text" id="weakSubject" placeholder="उदा: English, Maths">
-          </div>
+    <!-- TAB 1: STUDENTS PORTAL -->
+    <div id="tab-students" class="section active">
+      <div class="card">
+        <h2 id="formTitle">नया विद्यार्थी जोड़ें</h2>
+        <input type="hidden" id="editKey" />
+        <label>रोल नंबर *</label>
+        <input type="text" id="sRoll" placeholder="उदा: 101" />
+        <label>विद्यार्थी का नाम *</label>
+        <input type="text" id="sName" placeholder="पूरा नाम" />
+        <label>पिता का नाम</label>
+        <input type="text" id="sFather" placeholder="पिता का नाम" />
+        <label>अभिभावक मोबाइल नंबर *</label>
+        <input type="tel" id="sMobile" maxlength="10" placeholder="10 अंकों का नंबर" />
+        <label>कुल अंक / प्रतिशत (%)</label>
+        <input type="text" id="sMarks" placeholder="उदा: 78% या 468/600" />
+        <label>कमज़ोर विषय (यदि कोई हो)</label>
+        <input type="text" id="sWeak" placeholder="उदा: English, Maths" />
+        <button class="btn btn-primary" onclick="saveStudent()">डेटा स्थायी सेव करें</button>
+        <button class="btn btn-sm" id="cancelEditBtn" style="display:none; margin-top:8px; background:#6b7280; color:#fff;" onclick="resetStudentForm()">रद्द करें</button>
+      </div>
+
+      <div class="card">
+        <h2>विद्यार्थी सूची</h2>
+        <input type="text" id="searchBox" placeholder="नाम या रोल नंबर से खोजें..." oninput="renderStudents()" style="margin-bottom:12px;" />
+        <div id="studentList">लोड हो रहा है...</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ATTENDANCE PORTAL -->
+    <div id="tab-attendance" class="section">
+      <div class="card">
+        <h2>दैनिक अटेंडेंस पोर्टल</h2>
+        <label>तारीख चुनें</label>
+        <input type="date" id="attDate" onchange="loadAttendance()" />
+        <div id="attStats" style="margin:10px 0; font-size:13px; color:#1e3a8a; font-weight:600;"></div>
+        <div id="attList"></div>
+        <button class="btn btn-success" onclick="saveAttendance()">आज की अटेंडेंस सेव करें</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM RESULTS PORTAL -->
+    <div id="tab-results" class="section">
+      <div class="card no-print">
+        <h2>विषय-वार परीक्षा परिणाम दर्ज करें</h2>
+        <label>विद्यार्थी चुनें</label>
+        <select id="resStudent" onchange="loadStudentResult()"></select>
+
+        <div class="grid-2">
+          <div><label>English (100)</label><input type="number" id="mEng" min="0" max="100" /></div>
+          <div><label>Hindi (100)</label><input type="number" id="mHin" min="0" max="100" /></div>
+          <div><label>Maths (100)</label><input type="number" id="mMat" min="0" max="100" /></div>
+          <div><label>Science (100)</label><input type="number" id="mSci" min="0" max="100" /></div>
+          <div><label>Social Science (100)</label><input type="number" id="mSst" min="0" max="100" /></div>
+          <div><label>Sanskrit / 3rd Lang (100)</label><input type="number" id="mSan" min="0" max="100" /></div>
         </div>
-        <button type="submit" class="btn-primary" id="saveBtn">डेटा स्थायी सेव करें</button>
-        <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;" onclick="resetForm()">एडिट रद्द करें</button>
-      </form>
-    </div>
+        <button class="btn btn-primary" onclick="saveResult()">परिणाम सेव करें</button>
+      </div>
 
-    <!-- खोज और सूची -->
-    <div class="card">
-      <h3>विद्यार्थी सूची</h3>
-      <input type="text" id="searchBox" placeholder="नाम या रोल नंबर से खोजें..." oninput="renderStudents()">
-      <div id="studentList">
-        <div class="empty">डेटा लोड हो रहा है...</div>
+      <div class="card" id="resultCardBox" style="display:none;">
+        <h2 style="text-align:center;">प्रगति पत्र (Progress Report)</h2>
+        <div id="resultCardContent" style="font-size:14px; line-height:1.8;"></div>
+        <button class="btn btn-success no-print" onclick="window.print()">प्रिंट / PDF सेव करें</button>
       </div>
     </div>
   </div>
 
-  <!-- Firebase SDK (Module) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
+  <script>
+    // ====== आपका असली Firebase Config पहले से जुड़ा हुआ है ======
     const firebaseConfig = {
       apiKey: "AIzaSyDEgXSo_ELEQjL8EQAVZapBHwM9-jE2-mA",
       authDomain: "mggs-class9-portal.firebaseapp.com",
@@ -187,170 +304,222 @@
       messagingSenderId: "1099456907933",
       appId: "1:1099456907933:web:33cace5bcedae6036be274"
     };
+    // ========================================================
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const studentsRef = ref(db, "mggs_class9/students");
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
 
-    let allStudents = {};
-    const statusEl = document.getElementById("dbStatus");
+    const studentsRef = db.ref('mggs_class9/students');
+    const attendanceRef = db.ref('mggs_class9/attendance');
+    const resultsRef = db.ref('mggs_class9/results');
 
-    // रियल-टाइम डेटा लोड (ऑनलाइन क्लाउड से)
-    onValue(studentsRef, (snapshot) => {
-      allStudents = snapshot.val() || {};
-      statusEl.textContent = "ऑनलाइन सिंक चालू";
-      statusEl.className = "badge badge-ok";
-      window.renderStudents();
-    }, (error) => {
-      console.error("Firebase Error:", error);
-      statusEl.textContent = "कनेक्शन त्रुटि";
-      statusEl.className = "badge badge-wait";
-    });
+    let studentsData = {};
+    let currentAttendance = {};
 
-    // विद्यार्थी जोड़ना / अपडेट करना
-    document.getElementById("studentForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const saveBtn = document.getElementById("saveBtn");
-      const editId = document.getElementById("editId").value;
-
-      const data = {
-        rollNo: document.getElementById("rollNo").value.trim(),
-        name: document.getElementById("studentName").value.trim(),
-        fatherName: document.getElementById("fatherName").value.trim(),
-        mobile: document.getElementById("parentMobile").value.trim(),
-        marks: document.getElementById("marks").value.trim(),
-        weakSubject: document.getElementById("weakSubject").value.trim(),
-        updatedAt: new Date().toISOString()
-      };
-
-      saveBtn.disabled = true;
-      saveBtn.textContent = "सेव हो रहा है...";
-
-      try {
-        if (editId) {
-          await update(ref(db, `mggs_class9/students/${editId}`), data);
-          alert("विद्यार्थी का डेटा अपडेट हो गया!");
-        } else {
-          const newRef = push(studentsRef);
-          await set(newRef, data);
-          alert("नया विद्यार्थी सफलतापूर्वक ऑनलाइन सेव हो गया!");
-        }
-        window.resetForm();
-      } catch (err) {
-        alert("डेटा सेव नहीं हुआ! कृपया Firebase में Realtime Database चालू करें और Rules जांचें।\n" + err.message);
-      } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = "डेटा स्थायी सेव करें";
+    // Login logic
+    const savedPass = localStorage.getItem('mggs_pass') || '1234';
+    function checkSession() {
+      if (sessionStorage.getItem('mggs_logged_in') === '1') {
+        document.getElementById('loginBox').style.display = 'none';
       }
+    }
+    function doLogin() {
+      const p = document.getElementById('loginPass').value;
+      if (p === savedPass) {
+        sessionStorage.setItem('mggs_logged_in', '1');
+        document.getElementById('loginBox').style.display = 'none';
+      } else {
+        document.getElementById('loginErr').innerText = 'गलत पासवर्ड! पुनः प्रयास करें।';
+      }
+    }
+    function logout() {
+      sessionStorage.removeItem('mggs_logged_in');
+      location.reload();
+    }
+    checkSession();
+
+    // Tab Switcher
+    function showTab(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+
+      if (name === 'attendance') loadAttendance();
+      if (name === 'results') populateResultDropdown();
+    }
+
+    // Listen to Students Data
+    studentsRef.on('value', (snap) => {
+      studentsData = snap.val() || {};
+      const count = Object.keys(studentsData).length;
+      document.getElementById('totalCount').innerText = count;
+      renderStudents();
+      populateResultDropdown();
     });
 
-    // सूची दिखाना
-    window.renderStudents = function () {
-      const listEl = document.getElementById("studentList");
-      const query = document.getElementById("searchBox").value.trim().toLowerCase();
-      const entries = Object.entries(allStudents);
+    // Save or Update Student
+    function saveStudent() {
+      const roll = document.getElementById('sRoll').value.trim();
+      const name = document.getElementById('sName').value.trim();
+      const father = document.getElementById('sFather').value.trim();
+      const mobile = document.getElementById('sMobile').value.trim();
+      const marks = document.getElementById('sMarks').value.trim();
+      const weak = document.getElementById('sWeak').value.trim();
+      const editKey = document.getElementById('editKey').value;
 
-      document.getElementById("totalCount").textContent = entries.length;
-
-      const filtered = entries.filter(([_, s]) => {
-        return (s.name || "").toLowerCase().includes(query) ||
-               (s.rollNo || "").toLowerCase().includes(query);
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">कोई विद्यार्थी रिकॉर्ड नहीं मिला।</div>`;
+      if (!roll || !name || !mobile) {
+        alert('कृपया रोल नंबर, नाम और मोबाइल नंबर अवश्य भरें।');
         return;
       }
 
-      listEl.innerHTML = filtered.map(([id, s]) => {
-        const waText = encodeURIComponent(
-          `नमस्ते, महात्मा गांधी गवर्नमेंट स्कूल, गडरा रोड से सूचना:\n` +
-          `विद्यार्थी: ${s.name} (रोल नं: ${s.rollNo})\n` +
-          `अंक/प्रतिशत: ${s.marks || "N/A"}\n` +
-          `कमज़ोर विषय: ${s.weakSubject || "कोई नहीं"}`
-        );
-        return `
+      const payload = { roll, name, father, mobile, marks, weak, updatedAt: Date.now() };
+      const ref = editKey ? studentsRef.child(editKey) : studentsRef.push();
+      ref.set(payload).then(() => {
+        alert('डेटा सफलतापूर्वक सेव हो गया!');
+        resetStudentForm();
+      });
+    }
+
+    function resetStudentForm() {
+      document.getElementById('editKey').value = '';
+      document.getElementById('formTitle').innerText = 'नया विद्यार्थी जोड़ें';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      ['sRoll','sName','sFather','sMobile','sMarks','sWeak'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function editStudent(key) {
+      const s = studentsData[key];
+      if (!s) return;
+      document.getElementById('editKey').value = key;
+      document.getElementById('formTitle').innerText = 'विद्यार्थी विवरण एडिट करें';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      document.getElementById('sRoll').value = s.roll || '';
+      document.getElementById('sName').value = s.name || '';
+      document.getElementById('sFather').value = s.father || '';
+      document.getElementById('sMobile').value = s.mobile || '';
+      document.getElementById('sMarks').value = s.marks || '';
+      document.getElementById('sWeak').value = s.weak || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteStudent(key) {
+      if (confirm('क्या आप इस विद्यार्थी का रिकॉर्ड हटाना चाहते हैं?')) {
+        studentsRef.child(key).remove();
+      }
+    }
+
+    function sendWhatsApp(s) {
+      const msg = `नमस्ते, MGGS (Eng. Med.) Gadra Road से सूचना।\nविद्यार्थी: ${s.name} (रोल नं: ${s.roll})\nअंक/प्रतिशत: ${s.marks || 'अपडेट नहीं'}\nकमज़ोर विषय: ${s.weak || 'कोई नहीं'}\nकृपया बच्चे की पढ़ाई पर ध्यान दें। धन्यवाद!`;
+      window.open(`https://wa.me/91${s.mobile}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderStudents() {
+      const list = document.getElementById('studentList');
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      const keys = Object.keys(studentsData).sort((a,b) => (studentsData[a].roll || '').localeCompare(studentsData[b].roll || ''));
+
+      let html = '';
+      keys.forEach(k => {
+        const s = studentsData[k];
+        if (q && !(s.name || '').toLowerCase().includes(q) && !(s.roll || '').toLowerCase().includes(q)) return;
+        html += `
           <div class="student-item">
-            <div class="student-head">
-              <div class="student-name">${s.name}</div>
-              <span class="roll-tag">Roll: ${s.rollNo}</span>
-            </div>
+            <h3>${s.roll} - ${s.name}</h3>
             <div class="student-meta">
-              पिता: ${s.fatherName || "-"} | मोबाइल: ${s.mobile || "-"}<br>
-              अंक: <strong>${s.marks || "-"}</strong> | कमज़ोर विषय: <strong>${s.weakSubject || "कोई नहीं"}</strong>
+              पिता: ${s.father || '-'} | मोबाइल: ${s.mobile}<br>
+              अंक/प्रतिशत: <strong>${s.marks || '-'}</strong> | कमज़ोर विषय: <span style="color:#b91c1c;">${s.weak || 'कोई नहीं'}</span>
             </div>
             <div class="actions">
-              <button class="btn-sm btn-edit" onclick="editStudent('${id}')">Edit</button>
-              <button class="btn-sm btn-del" onclick="deleteStudent('${id}', '${s.name.replace(/'/g, "")}')">Delete</button>
-              ${s.mobile ? `<a href="https://wa.me/91${s.mobile}?text=${waText}" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm btn-wa">WhatsApp अलर्ट</button></a>` : ""}
+              <button class="btn btn-sm btn-wa" onclick='sendWhatsApp(${JSON.stringify(s)})'>WhatsApp अलर्ट</button>
+              <button class="btn btn-sm btn-warning" onclick="editStudent('${k}')">एडिट</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteStudent('${k}')">डिलीट</button>
             </div>
-          </div>
-        `;
-      }).join("");
-    };
-
-    // एडिट के लिए फ़ॉर्म भरना
-    window.editStudent = function (id) {
-      const s = allStudents[id];
-      if (!s) return;
-      document.getElementById("editId").value = id;
-      document.getElementById("rollNo").value = s.rollNo || "";
-      document.getElementById("studentName").value = s.name || "";
-      document.getElementById("fatherName").value = s.fatherName || "";
-      document.getElementById("parentMobile").value = s.mobile || "";
-      document.getElementById("marks").value = s.marks || "";
-      document.getElementById("weakSubject").value = s.weakSubject || "";
-
-      document.getElementById("formTitle").textContent = "विद्यार्थी डेटा संशोधित करें (Edit)";
-      document.getElementById("saveBtn").textContent = "बदलाव अपडेट करें";
-      document.getElementById("cancelEditBtn").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    // डिलीट करना
-    window.deleteStudent = async function (id, name) {
-      if (confirm(`क्या आप वाकई "${name}" का रिकॉर्ड स्थायी रूप से हटाना चाहते हैं?`)) {
-        try {
-          await remove(ref(db, `mggs_class9/students/${id}`));
-        } catch (err) {
-          alert("डिलीट करने में त्रुटि: " + err.message);
-        }
-      }
-    };
-
-    // फ़ॉर्म रीसेट
-    window.resetForm = function () {
-      document.getElementById("studentForm").reset();
-      document.getElementById("editId").value = "";
-      document.getElementById("formTitle").textContent = "नया विद्यार्थी जोड़ें";
-      document.getElementById("saveBtn").textContent = "डेटा स्थायी सेव करें";
-      document.getElementById("cancelEditBtn").style.display = "none";
-    };
-  </script>
-
-  <!-- लॉगिन स्क्रिप्ट -->
-  <script>
-    const TEACHER_PASSWORD = "1234"; // यहाँ अपना सुरक्षित पासवर्ड बदल सकते हैं
-
-    function checkLogin() {
-      const pass = document.getElementById("loginPass").value;
-      if (pass === TEACHER_PASSWORD) {
-        sessionStorage.setItem("mggs_auth", "1");
-        document.getElementById("loginScreen").style.display = "none";
-      } else {
-        alert("गलत पासवर्ड!");
-      }
+          </div>`;
+      });
+      list.innerHTML = html || '<p style="color:#6b7280; font-size:13px;">कोई विद्यार्थी नहीं मिला।</p>';
     }
 
-    function logout() {
-      sessionStorage.removeItem("mggs_auth");
-      document.getElementById("loginScreen").style.display = "flex";
-      document.getElementById("loginPass").value = "";
+    // ===== ATTENDANCE LOGIC =====
+    document.getElementById('attDate').valueAsDate = new Date();
+
+    function loadAttendance() {
+      const date = document.getElementById('attDate').value;
+      if (!date) return;
+      attendanceRef.child(date).once('value').then(snap => {
+        currentAttendance = snap.val() || {};
+        renderAttendanceList();
+      });
     }
 
-    if (sessionStorage.getItem("mggs_auth") === "1") {
-      document.getElementById("loginScreen").style.display = "none";
+    function setAtt(key, status) {
+      currentAttendance[key] = status;
+      renderAttendanceList();
     }
-  </script>
-</body>
-</html>
+
+    function renderAttendanceList() {
+      const box = document.getElementById('attList');
+      const keys = Object.keys(studentsData);
+      let p = 0, a = 0;
+      let html = '';
+      keys.forEach(k => {
+        const s = studentsData[k];
+        const st = currentAttendance[k] || 'P';
+        if (st === 'P') p++; else a++;
+        html += `
+          <div class="att-row">
+            <div><strong>${s.roll}</strong> - ${s.name}</div>
+            <div class="att-toggle">
+              <button class="att-btn present ${st==='P'?'active':''}" onclick="setAtt('${k}','P')">P</button>
+              <button class="att-btn absent ${st==='A'?'active':''}" onclick="setAtt('${k}','A')">A</button>
+            </div>
+          </div>`;
+      });
+      box.innerHTML = html || '<p style="font-size:13px; color:#6b7280;">पहले स्टूडेंट्स पोर्टल में विद्यार्थी जोड़ें।</p>';
+      document.getElementById('attStats').innerText = `कुल: ${keys.length} | उपस्थित (P): ${p} | अनुपस्थित (A): ${a}`;
+    }
+
+    function saveAttendance() {
+      const date = document.getElementById('attDate').value;
+      const keys = Object.keys(studentsData);
+      keys.forEach(k => { if (!currentAttendance[k]) currentAttendance[k] = 'P'; });
+      attendanceRef.child(date).set(currentAttendance).then(() => {
+        alert(date + ' की अटेंडेंस सेव हो गई!');
+      });
+    }
+
+    // ===== RESULTS LOGIC =====
+    function populateResultDropdown() {
+      const sel = document.getElementById('resStudent');
+      const curr = sel.value;
+      let html = '<option value="">-- विद्यार्थी चुनें --</option>';
+      Object.keys(studentsData).forEach(k => {
+        const s = studentsData[k];
+        html += `<option value="${k}">${s.roll} - ${s.name}</option>`;
+      });
+      sel.innerHTML = html;
+      if (curr) sel.value = curr;
+    }
+
+    function loadStudentResult() {
+      const key = document.getElementById('resStudent').value;
+      if (!key) { document.getElementById('resultCardBox').style.display = 'none'; return; }
+      resultsRef.child(key).once('value').then(snap => {
+        const r = snap.val() || {};
+        document.getElementById('mEng').value = r.eng ?? '';
+        document.getElementById('mHin').value = r.hin ?? '';
+        document.getElementById('mMat').value = r.mat ?? '';
+        document.getElementById('mSci').value = r.sci ?? '';
+        document.getElementById('mSst').value = r.sst ?? '';
+        document.getElementById('mSan').value = r.san ?? '';
+        if (snap.exists()) renderResultCard(key, r);
+        else document.getElementById('resultCardBox').style.display = 'none';
+      });
+    }
+
+    function saveResult() {
+      const key = document.getElementById('resStudent').value;
+      if (!key) { alert('कृपया पहले विद्यार्थी चुनें।'); return; }
+      const r = {
+        eng: Number(document.getElementById('mEng').value || 0),
+        hin: Number(doc
