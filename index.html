@@ -1,2 +1,356 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MGGS Gadra Road - Class 9 Portal</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --success: #0e9f6e;
+      --danger: #e02424;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
 
-https://sites.google.com/d/1sZZuZryeEjh-Y5c6rB2dLs8U73ZV_Fdn/p/1wTnoVuxYc_-3t7-IbboxLDxTAkVB0c9X/edit?hl=en-GB&pli=1
+    /* Login Overlay */
+    #loginScreen {
+      position: fixed; inset: 0; background: var(--primary);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .login-box {
+      background: var(--card); padding: 24px; border-radius: 12px; width: 100%; max-width: 360px;
+      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .login-box h2 { margin: 0 0 6px; color: var(--primary-dark); font-size: 20px; }
+    .login-box p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0; font-size: 17px; }
+    header small { display: block; opacity: 0.9; font-size: 12px; margin-top: 2px; }
+    .logout-btn {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    }
+
+    .container { max-width: 800px; margin: 16px auto; padding: 0 12px; }
+
+    /* Status & Summary */
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); padding: 10px 14px; border-radius: 10px;
+      margin-bottom: 14px; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .badge { padding: 3px 8px; border-radius: 20px; font-weight: 600; font-size: 11px; }
+    .badge-ok { background: #def7ec; color: #03543f; }
+    .badge-wait { background: #fef3c7; color: #92400e; }
+
+    /* Cards & Form */
+    .card {
+      background: var(--card); border-radius: 12px; padding: 16px;
+      margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h3 { margin: 0 0 12px; font-size: 16px; color: var(--primary-dark); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }
+    input, textarea {
+      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px;
+      font-size: 14px; margin-bottom: 10px; background: #fff;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    button {
+      border: none; border-radius: 8px; padding: 10px 14px; font-size: 14px;
+      font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+    }
+    button:active { opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; width: 100%; margin-top: 8px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-edit { background: #e0f2fe; color: #0369a1; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+    .btn-wa { background: #dcfce7; color: #166534; }
+
+    /* Student List */
+    .student-item {
+      border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px;
+      margin-bottom: 10px; background: #fafafa;
+    }
+    .student-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .student-name { font-weight: 700; font-size: 15px; color: var(--text); }
+    .roll-tag {
+      background: var(--primary); color: #fff; font-size: 11px;
+      padding: 2px 7px; border-radius: 4px; font-weight: 600;
+    }
+    .student-meta { font-size: 13px; color: #4b5563; margin: 6px 0; line-height: 1.45; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- टीचर लॉगिन स्क्रीन -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <h2>MGGS Gadra Road</h2>
+      <p>Class 9 विद्यार्थी पोर्टल (Teacher Login)</p>
+      <input type="password" id="loginPass" placeholder="पासवर्ड डालें (डिफ़ॉल्ट: 1234)">
+      <button class="btn-primary" onclick="checkLogin()">लॉगिन करें</button>
+    </div>
+  </div>
+
+  <!-- मुख्य हेडर -->
+  <header>
+    <div>
+      <h1>MGGS (Eng. Med.), Gadra Road</h1>
+      <small>Class 9 Student Progress & Parent Alert Portal</small>
+    </div>
+    <button class="logout-btn" onclick="logout()">लॉगआउट</button>
+  </header>
+
+  <div class="container">
+    <!-- स्टेटस बार -->
+    <div class="status-bar">
+      <span>कुल विद्यार्थी: <strong id="totalCount">0</strong></span>
+      <span id="dbStatus" class="badge badge-wait">कनेक्ट हो रहा है...</span>
+    </div>
+
+    <!-- विद्यार्थी जोड़ने / एडिट करने का फ़ॉर्म -->
+    <div class="card">
+      <h3 id="formTitle">नया विद्यार्थी जोड़ें</h3>
+      <form id="studentForm">
+        <input type="hidden" id="editId">
+        <div class="grid">
+          <div>
+            <label>रोल नंबर *</label>
+            <input type="text" id="rollNo" placeholder="उदा: 101" required>
+          </div>
+          <div>
+            <label>विद्यार्थी का नाम *</label>
+            <input type="text" id="studentName" placeholder="पूरा नाम" required>
+          </div>
+          <div>
+            <label>पिता का नाम</label>
+            <input type="text" id="fatherName" placeholder="पिता का नाम">
+          </div>
+          <div>
+            <label>अभिभावक मोबाइल नंबर *</label>
+            <input type="tel" id="parentMobile" placeholder="10 अंकों का नंबर" pattern="[0-9]{10}" required>
+          </div>
+          <div>
+            <label>कुल अंक / प्रतिशत (%)</label>
+            <input type="text" id="marks" placeholder="उदा: 78% या 468/600">
+          </div>
+          <div>
+            <label>कमज़ोर विषय (यदि कोई हो)</label>
+            <input type="text" id="weakSubject" placeholder="उदा: English, Maths">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" id="saveBtn">डेटा स्थायी सेव करें</button>
+        <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;" onclick="resetForm()">एडिट रद्द करें</button>
+      </form>
+    </div>
+
+    <!-- खोज और सूची -->
+    <div class="card">
+      <h3>विद्यार्थी सूची</h3>
+      <input type="text" id="searchBox" placeholder="नाम या रोल नंबर से खोजें..." oninput="renderStudents()">
+      <div id="studentList">
+        <div class="empty">डेटा लोड हो रहा है...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Module) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDEgXSo_ELEQjL8EQAVZapBHwM9-jE2-mA",
+      authDomain: "mggs-class9-portal.firebaseapp.com",
+      databaseURL: "https://mggs-class9-portal-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mggs-class9-portal",
+      storageBucket: "mggs-class9-portal.firebasestorage.app",
+      messagingSenderId: "1099456907933",
+      appId: "1:1099456907933:web:33cace5bcedae6036be274"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const studentsRef = ref(db, "mggs_class9/students");
+
+    let allStudents = {};
+    const statusEl = document.getElementById("dbStatus");
+
+    // रियल-टाइम डेटा लोड (ऑनलाइन क्लाउड से)
+    onValue(studentsRef, (snapshot) => {
+      allStudents = snapshot.val() || {};
+      statusEl.textContent = "ऑनलाइन सिंक चालू";
+      statusEl.className = "badge badge-ok";
+      window.renderStudents();
+    }, (error) => {
+      console.error("Firebase Error:", error);
+      statusEl.textContent = "कनेक्शन त्रुटि";
+      statusEl.className = "badge badge-wait";
+    });
+
+    // विद्यार्थी जोड़ना / अपडेट करना
+    document.getElementById("studentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveBtn");
+      const editId = document.getElementById("editId").value;
+
+      const data = {
+        rollNo: document.getElementById("rollNo").value.trim(),
+        name: document.getElementById("studentName").value.trim(),
+        fatherName: document.getElementById("fatherName").value.trim(),
+        mobile: document.getElementById("parentMobile").value.trim(),
+        marks: document.getElementById("marks").value.trim(),
+        weakSubject: document.getElementById("weakSubject").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "सेव हो रहा है...";
+
+      try {
+        if (editId) {
+          await update(ref(db, `mggs_class9/students/${editId}`), data);
+          alert("विद्यार्थी का डेटा अपडेट हो गया!");
+        } else {
+          const newRef = push(studentsRef);
+          await set(newRef, data);
+          alert("नया विद्यार्थी सफलतापूर्वक ऑनलाइन सेव हो गया!");
+        }
+        window.resetForm();
+      } catch (err) {
+        alert("डेटा सेव नहीं हुआ! कृपया Firebase में Realtime Database चालू करें और Rules जांचें।\n" + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "डेटा स्थायी सेव करें";
+      }
+    });
+
+    // सूची दिखाना
+    window.renderStudents = function () {
+      const listEl = document.getElementById("studentList");
+      const query = document.getElementById("searchBox").value.trim().toLowerCase();
+      const entries = Object.entries(allStudents);
+
+      document.getElementById("totalCount").textContent = entries.length;
+
+      const filtered = entries.filter(([_, s]) => {
+        return (s.name || "").toLowerCase().includes(query) ||
+               (s.rollNo || "").toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty">कोई विद्यार्थी रिकॉर्ड नहीं मिला।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(([id, s]) => {
+        const waText = encodeURIComponent(
+          `नमस्ते, महात्मा गांधी गवर्नमेंट स्कूल, गडरा रोड से सूचना:\n` +
+          `विद्यार्थी: ${s.name} (रोल नं: ${s.rollNo})\n` +
+          `अंक/प्रतिशत: ${s.marks || "N/A"}\n` +
+          `कमज़ोर विषय: ${s.weakSubject || "कोई नहीं"}`
+        );
+        return `
+          <div class="student-item">
+            <div class="student-head">
+              <div class="student-name">${s.name}</div>
+              <span class="roll-tag">Roll: ${s.rollNo}</span>
+            </div>
+            <div class="student-meta">
+              पिता: ${s.fatherName || "-"} | मोबाइल: ${s.mobile || "-"}<br>
+              अंक: <strong>${s.marks || "-"}</strong> | कमज़ोर विषय: <strong>${s.weakSubject || "कोई नहीं"}</strong>
+            </div>
+            <div class="actions">
+              <button class="btn-sm btn-edit" onclick="editStudent('${id}')">Edit</button>
+              <button class="btn-sm btn-del" onclick="deleteStudent('${id}', '${s.name.replace(/'/g, "")}')">Delete</button>
+              ${s.mobile ? `<a href="https://wa.me/91${s.mobile}?text=${waText}" target="_blank" style="text-decoration:none;"><button type="button" class="btn-sm btn-wa">WhatsApp अलर्ट</button></a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // एडिट के लिए फ़ॉर्म भरना
+    window.editStudent = function (id) {
+      const s = allStudents[id];
+      if (!s) return;
+      document.getElementById("editId").value = id;
+      document.getElementById("rollNo").value = s.rollNo || "";
+      document.getElementById("studentName").value = s.name || "";
+      document.getElementById("fatherName").value = s.fatherName || "";
+      document.getElementById("parentMobile").value = s.mobile || "";
+      document.getElementById("marks").value = s.marks || "";
+      document.getElementById("weakSubject").value = s.weakSubject || "";
+
+      document.getElementById("formTitle").textContent = "विद्यार्थी डेटा संशोधित करें (Edit)";
+      document.getElementById("saveBtn").textContent = "बदलाव अपडेट करें";
+      document.getElementById("cancelEditBtn").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // डिलीट करना
+    window.deleteStudent = async function (id, name) {
+      if (confirm(`क्या आप वाकई "${name}" का रिकॉर्ड स्थायी रूप से हटाना चाहते हैं?`)) {
+        try {
+          await remove(ref(db, `mggs_class9/students/${id}`));
+        } catch (err) {
+          alert("डिलीट करने में त्रुटि: " + err.message);
+        }
+      }
+    };
+
+    // फ़ॉर्म रीसेट
+    window.resetForm = function () {
+      document.getElementById("studentForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("formTitle").textContent = "नया विद्यार्थी जोड़ें";
+      document.getElementById("saveBtn").textContent = "डेटा स्थायी सेव करें";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    };
+  </script>
+
+  <!-- लॉगिन स्क्रिप्ट -->
+  <script>
+    const TEACHER_PASSWORD = "1234"; // यहाँ अपना सुरक्षित पासवर्ड बदल सकते हैं
+
+    function checkLogin() {
+      const pass = document.getElementById("loginPass").value;
+      if (pass === TEACHER_PASSWORD) {
+        sessionStorage.setItem("mggs_auth", "1");
+        document.getElementById("loginScreen").style.display = "none";
+      } else {
+        alert("गलत पासवर्ड!");
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("mggs_auth");
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("loginPass").value = "";
+    }
+
+    if (sessionStorage.getItem("mggs_auth") === "1") {
+      document.getElementById("loginScreen").style.display = "none";
+    }
+  </script>
+</body>
+</html>
