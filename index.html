@@ -194,15 +194,16 @@
 <body>
 
   <!-- Login Screen -->
-  <div id="loginBox">
-    <div class="login-card">
-      <h2>MGGS Gadra Road</h2>
-      <p style="font-size:13px; color:#6b7280; margin-bottom:16px;">Class 9 Teacher Login</p>
-      <input type="password" id="loginPass" placeholder="पासवर्ड डालें (डिफ़ॉल्ट: 1234)" />
-      <button class="btn btn-primary" onclick="doLogin()">लॉगिन करें</button>
-      <p id="loginErr" style="color:#dc2626; font-size:12px; margin-top:8px;"></p>
-    </div>
+<div id="loginBox">
+  <div class="login-card">
+    <h2>MGGS Gadra Road</h2>
+    <p style="font-size:13px; color:#6b7280; margin-bottom:16px;">Class 9 Teacher Login</p>
+    <input type="text" id="loginUser" placeholder="यूजरनेम डालें (teacher9)" style="margin-bottom:10px;" />
+    <input type="password" id="loginPass" placeholder="पासवर्ड डालें (MGGS1234)" />
+    <button class="btn btn-primary" onclick="doLogin()">लॉगिन करें</button>
+    <p id="loginErr" style="color:#dc2626; font-size:12px; margin-top:8px;"></p>
   </div>
+</div>
 
   <!-- Main Header -->
   <div class="header">
@@ -315,22 +316,26 @@
 
     let studentsData = {};
     let currentAttendance = {};
+// Login logic
+const adminUser = 'teacher9';
+const savedPass = 'MGGS1234';
 
-    // Login logic
-    const savedPass = localStorage.getItem('mggs_pass') || '1234';
-    function checkSession() {
-      if (sessionStorage.getItem('mggs_logged_in') === '1') {
-        document.getElementById('loginBox').style.display = 'none';
-      }
-    }
-    function doLogin() {
-      const p = document.getElementById('loginPass').value;
-      if (p === savedPass) {
-        sessionStorage.setItem('mggs_logged_in', '1');
-        document.getElementById('loginBox').style.display = 'none';
-      } else {
-        document.getElementById('loginErr').innerText = 'गलत पासवर्ड! पुनः प्रयास करें।';
-      }
+function checkSession() {
+  if (sessionStorage.getItem('mggs_logged_in') === '1') {
+    document.getElementById('loginBox').style.display = 'none';
+  }
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  if (u === adminUser && p === savedPass) {
+    sessionStorage.setItem('mggs_logged_in', '1');
+    document.getElementById('loginBox').style.display = 'none';
+  } else {
+    document.getElementById('loginErr').innerText = 'गलत यूजरनेम या पासवर्ड! पुनः प्रयास करें।';
+  }
+}
     }
     function logout() {
       sessionStorage.removeItem('mggs_logged_in');
