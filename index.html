@@ -325,31 +325,30 @@ function checkSession() {
     document.getElementById('loginBox').style.display = 'none';
   }
 }
-
 function doLogin() {
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value.trim();
+  const uEl = document.getElementById('loginUser');
+  const pEl = document.getElementById('loginPass');
+  const errEl = document.getElementById('loginErr');
+  const u = uEl ? uEl.value.trim() : '';
+  const p = pEl ? pEl.value.trim() : '';
   if (u === adminUser && p === savedPass) {
     sessionStorage.setItem('mggs_logged_in', '1');
     document.getElementById('loginBox').style.display = 'none';
   } else {
-    document.getElementById('loginErr').innerText = 'गलत यूजरनेम या पासवर्ड! पुनः प्रयास करें।';
+    if (errEl) errEl.innerText = 'गलत यूजरनेम या पासवर्ड! पुनः प्रयास करें।';
   }
 }
-    
     function logout() {
       sessionStorage.removeItem('mggs_logged_in');
       location.reload();
     }
     checkSession();
-
     // Tab Switcher
     function showTab(name, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       btn.classList.add('active');
-
       if (name === 'attendance') loadAttendance();
       if (name === 'results') populateResultDropdown();
     }
